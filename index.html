@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05000d">
+
+<title>Forever UUU ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background:
+        radial-gradient(circle at 50% 50%, #170022 0%, #09000f 38%, #020207 100%);
+    color: white;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* =========================
+   GALAXY
+========================= */
+
+#galaxy {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(124, 42, 170, .12), transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(255, 44, 115, .10), transparent 25%),
+        radial-gradient(circle at 50% 50%, rgba(98, 0, 160, .12), transparent 40%),
+        #020207;
+}
+
+/* Stars */
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: .75;
+    animation: twinkle var(--duration) infinite alternate ease-in-out;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .15;
+        transform: scale(.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.8);
+    }
+}
+
+/* Galaxy glow */
+
+.galaxy-cloud {
+    position: absolute;
+    width: 80vw;
+    height: 80vw;
+    max-width: 900px;
+    max-height: 900px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(151, 43, 255, .10),
+            rgba(255, 24, 115, .04) 35%,
+            transparent 70%
+        );
+    filter: blur(35px);
+    animation: galaxyPulse 7s ease-in-out infinite alternate;
+}
+
+@keyframes galaxyPulse {
+    from {
+        transform: translate(-50%, -50%) scale(.95);
+        opacity: .65;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(1.08);
+        opacity: 1;
+    }
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.heart {
+    position: absolute;
+    color: #ff5d9d;
+    font-size: var(--size);
+    opacity: 0;
+    filter:
+        drop-shadow(0 0 5px #ff377f)
+        drop-shadow(0 0 15px rgba(255, 20, 100, .7));
+    animation: floatHeart var(--time) linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translate3d(0, 110vh, 0) rotate(0deg) scale(.5);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .75;
+    }
+
+    50% {
+        transform:
+            translate3d(var(--drift), 50vh, 0)
+            rotate(25deg)
+            scale(1);
+        opacity: 1;
+    }
+
+    90% {
+        opacity: .5;
+    }
+
+    100% {
+        transform:
+            translate3d(calc(var(--drift) * -1), -15vh, 0)
+            rotate(-25deg)
+            scale(.6);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   OPENING SCREEN
+========================= */
+
+#opening {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+#opening.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* =========================
+   ENVELOPE
+========================= */
+
+.envelope-area {
+    position: relative;
+    width: min(86vw, 380px);
+    height: 330px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-glow {
+    position: absolute;
+    width: 300px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(255, 46, 119, .18);
+    filter: blur(40px);
+    animation: envelopeGlow 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes envelopeGlow {
+    from {
+        transform: scale(.9);
+        opacity: .5;
+    }
+
+    to {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+
+.envelope {
+    position: relative;
+    width: min(78vw, 330px);
+    height: 220px;
+    transform: translateY(0);
+    animation: envelopeFloat 3.5s ease-in-out infinite;
+    filter:
+        drop-shadow(0 15px 25px rgba(0, 0, 0, .6))
+        drop-shadow(0 0 18px rgba(255, 35, 120, .4));
+}
+
+@keyframes envelopeFloat {
+    0%, 100% {
+        transform: translateY(-8px) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateY(8px) rotate(1deg);
+    }
+}
+
+.envelope-body {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 72%;
+    border-radius: 5px 5px 12px 12px;
+    background:
+        linear-gradient(
+            135deg,
+            #ff5f9e,
+            #d72d70 48%,
+            #9d154d
+        );
+    overflow: hidden;
+}
+
+.envelope-body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            145deg,
+            transparent 49%,
+            rgba(255,255,255,.18) 50%,
+            transparent 51%
+        ),
+        linear-gradient(
+            35deg,
+            transparent 49%,
+            rgba(0,0,0,.18) 50%,
+            transparent 51%
+        );
+}
+
+.envelope-flap {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    top: 1px;
+    width: 100%;
+    height: 58%;
+    transform-origin: top center;
+    background:
+        linear-gradient(
+            145deg,
+            #ff79ae,
+            #d52c6e
+        );
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition:
+        transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+.envelope-heart {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    font-size: 42px;
+    filter:
+        drop-shadow(0 0 8px white)
+        drop-shadow(0 0 18px #ff3980);
+    animation: heartBeat 1.3s infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.18);
+    }
+}
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.opened {
+    animation: none;
+}
+
+/* Envelope text */
+
+.tap-text {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: rgba(255,255,255,.9);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: textPulse 2s infinite;
+}
+
+@keyframes textPulse {
+    0%, 100% {
+        opacity: .4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* =========================
+   LETTER
+========================= */
+
+#letter-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1.3s ease;
+}
+
+#letter-screen.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.letter {
+    position: relative;
+    width: min(94vw, 650px);
+    height: min(90vh, 850px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 34px 24px 50px;
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,.97),
+            rgba(255,247,251,.97)
+        );
+
+    color: #3b1728;
+    border-radius: 12px;
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.65),
+        0 0 50px rgba(255, 45, 125, .25);
+
+    transform:
+        translateY(60px)
+        scale(.85)
+        rotateX(12deg);
+
+    transition:
+        transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+#letter-screen.show .letter {
+    transform:
+        translateY(0)
+        scale(1)
+        rotateX(0);
+}
+
+/* Scrollbar */
+
+.letter::-webkit-scrollbar {
+    width: 5px;
+}
+
+.letter::-webkit-scrollbar-thumb {
+    background: #e66b98;
+    border-radius: 10px;
+}
+
+/* Decorative corners */
+
+.letter::before,
+.letter::after {
+    content: "♥";
+    position: absolute;
+    font-size: 25px;
+    color: #e64d83;
+    opacity: .6;
+}
+
+.letter::before {
+    top: 12px;
+    left: 15px;
+}
+
+.letter::after {
+    bottom: 12px;
+    right: 15px;
+}
+
+/* Heading */
+
+.letter-title {
+    text-align: center;
+    color: #a61e55;
+    font-size: clamp(28px, 7vw, 46px);
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9d5b75;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+/* Photo */
+
+.photo-frame {
+    width: min(82vw, 380px);
+    margin: 0 auto 30px;
+    padding: 8px;
+    background: white;
+    border-radius: 5px;
+    box-shadow:
+        0 10px 30px rgba(91, 20, 48, .22),
+        0 0 0 1px rgba(166, 30, 85, .12);
+    transform: rotate(-1.5deg);
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 430px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+/* Letter text */
+
+.message {
+    font-size: 17px;
+    line-height: 1.8;
+    white-space: normal;
+}
+
+.message p {
+    margin-bottom: 18px;
+}
+
+.message .special {
+    text-align: center;
+    font-size: 21px;
+    line-height: 1.7;
+    color: #9d174f;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.signature {
+    text-align: center;
+    margin-top: 30px;
+    color: #a61e55;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.forever {
+    text-align: center;
+    margin-top: 18px;
+    font-family: Arial, sans-serif;
+    letter-spacing: 2px;
+    font-size: 13px;
+    color: #a3486e;
+}
+
+/* =========================
+   LITTLE PARTICLES
+========================= */
+
+.spark {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px white;
+    animation: sparkMove var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes sparkMove {
+    from {
+        transform: translateY(110vh) scale(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: .8;
+    }
+
+    to {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .envelope-area {
+        height: 310px;
+    }
+
+    .envelope {
+        width: 300px;
+        height: 200px;
+    }
+
+    .letter {
+        height: 91vh;
+        padding: 30px 19px 45px;
+    }
+
+    .message {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .letter-title {
+        font-size: 31px;
+    }
+
+    .photo-frame {
+        width: 88%;
+    }
+}
+
+/* Prevent selection */
+
+.envelope-area,
+.envelope-heart,
+.tap-text {
+    user-select: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     GALAXY BACKGROUND
+========================= -->
+
+<div id="galaxy">
+
+    <div class="galaxy-cloud"></div>
+
+    <div id="stars"></div>
+    <div id="hearts"></div>
+    <div id="sparks"></div>
+
+</div>
+
+
+<!-- =========================
+     OPENING ENVELOPE
+========================= -->
+
+<section id="opening">
+
+    <div class="envelope-area" id="envelopeButton">
+
+        <div class="envelope-glow"></div>
+
+        <div class="envelope" id="envelope">
+
+            <div class="envelope-body"></div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-heart">
+                ❤️
+            </div>
+
+        </div>
+
+        <div class="tap-text">
+            Tap the envelope
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     LETTER
+========================= -->
+
+<section id="letter-screen">
+
+    <article class="letter">
+
+        <h1 class="letter-title">
+            Ten Months With UUU
+        </h1>
+
+        <div class="subtitle">
+            For my Chuiimuii
+        </div>
+
+
+        <!-- PHOTO -->
+
+        <div class="photo-frame">
+            <img
+                src="our-photo.jpg"
+                alt="Our beautiful memory"
+            >
+        </div>
+
+
+        <!-- MESSAGE -->
+
+        <div class="message">
+
+            <p>
+                Ten months with uuu, nd somehow my heart still finds
+                new reasons to love uuu more every single day.
+            </p>
+
+            <p>
+                When I look back at everything we've shared, I don't
+                just see ten months. I see countless little moments
+                that slowly became some of the most precious parts of
+                my life. Every conversation, every laugh, every silly
+                moment, every memory we've created together has
+                brought me even closer to uuu.
+            </p>
+
+            <p>
+                I am genuinely so proud of uuu Chuiimuii. Proud of the
+                person uuu are, proud of the way uuu keep moving
+                forward, proud of uuur heart, uuur dreams, nd
+                everything uuu are going to become.
+            </p>
+
+            <p>
+                Nd I want to be there to see all of it.
+            </p>
+
+            <p>
+                I want to see uuu achieve everything uuu've dreamed
+                about. I want to watch uuu become successful, stand
+                beside uuu when uuu reach uuur goals, celebrate every
+                little victory with uuu, nd remind uuu of how far
+                uuu've come whenever the journey gets difficult.
+            </p>
+
+            <p>
+                Nd whenever life becomes tough, I want uuu to remember
+                one thing — uuu will never have to face it alone.
+            </p>
+
+            <p class="special">
+                I will be there.
+            </p>
+
+            <p>
+                I will hold uuur hand in the good times, in the bad
+                times, in the moments when everything feels perfect,
+                nd in the moments when nothing seems to be going
+                right.
+            </p>
+
+            <p>
+                When uuu feel strong, I'll stand beside uuu.<br>
+                When uuu feel tired, I'll hold uuur hand tighter.<br>
+                When uuu celebrate, I'll celebrate with uuu.<br>
+                When uuu struggle, I'll stay right there with uuu.<br>
+                When uuu don't know which way to go, we'll figure it
+                out together.
+            </p>
+
+            <p>
+                I don't want to be there only when life is easy.
+                I want to be the person standing beside uuu when life
+                gets difficult too.
+            </p>
+
+            <p>
+                Through every success, every failure, every new
+                beginning, every unexpected turn, every dream, every
+                challenge I want uuu to know that I'll always be there,
+                holding uuur hand nd walking beside uuu.
+            </p>
+
+            <p>
+                Because I don't just want to love uuu in the present.
+                I want to love uuu through every chapter of uuur life.
+            </p>
+
+            <p>
+                When we're young nd dreaming about our future.<br>
+                When we're working hard to build it.<br>
+                When our dreams finally become reality.<br>
+                When we're sitting together years later, looking back
+                at how everything started.
+            </p>
+
+            <p class="special">
+                I want to be there.
+            </p>
+
+            <p>
+                Because when I think about my future, I don't just
+                imagine success, money, beautiful places, or a perfect
+                life.
+                I imagine uuu being a part of it.
+            </p>
+
+            <p>
+                I want us to grow together, succeed together, build
+                something beautiful together, nd one day look back at
+                these ten months nd smile because we actually made it
+                through every chapter together.
+            </p>
+
+            <p>
+                Ten months may sound like just a number, but for me,
+                it's ten months of uuu nd me becoming us.
+            </p>
+
+            <p>
+                Nd if these ten months were only the beginning, then I
+                can't wait to see how beautiful the rest of our story
+                becomes.
+            </p>
+
+            <p class="special">
+                Happy ten months anniversary, my Chuiimuii.
+            </p>
+
+            <p class="special">
+                I loveeeeeeeeeuuuuuuuuuuuuu ❤️
+            </p>
+
+            <p class="special">
+                I am proud of uuu.<br>
+                I believe in uuu.<br>
+                I believe in us.
+            </p>
+
+        </div>
+
+
+        <div class="signature">
+            Nd no matter how far life takes us,<br>
+            one thing will always remain the same —
+        </div>
+
+        <div class="forever">
+            FOREVER UUU ❤️ &nbsp; FOREVER USSS 🎊
+        </div>
+
+    </article>
+
+</section>
+
+
+<script>
+
+/* =========================
+   CREATE STARS
+========================= */
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 260; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    const size = Math.random() * 2 + 0.6;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    star.style.setProperty(
+        "--duration",
+        (1.5 + Math.random() * 4) + "s"
+    );
+
+    starsContainer.appendChild(star);
+}
+
+
+/* =========================
+   CREATE HEARTS
+========================= */
+
+const heartsContainer = document.getElementById("hearts");
+
+const heartSymbols = [
+    "♥",
+    "♡",
+    "❤",
+    "💗",
+    "💖",
+    "💘"
+];
+
+for (let i = 0; i < 42; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML =
+        heartSymbols[
+            Math.floor(Math.random() * heartSymbols.length)
+        ];
+
+    heart.style.left =
+        Math.random() * 100 + "%";
+
+    heart.style.setProperty(
+        "--size",
+        (10 + Math.random() * 22) + "px"
+    );
+
+    heart.style.setProperty(
+        "--time",
+        (8 + Math.random() * 12) + "s"
+    );
+
+    heart.style.setProperty(
+        "--delay",
+        (-Math.random() * 15) + "s"
+    );
+
+    heart.style.setProperty(
+        "--drift",
+        (-100 + Math.random() * 200) + "px"
+    );
+
+    heartsContainer.appendChild(heart);
+}
+
+
+/* =========================
+   CREATE SPARKLES
+========================= */
+
+const sparksContainer =
+    document.getElementById("sparks");
+
+for (let i = 0; i < 70; i++) {
+
+    const spark = document.createElement("div");
+
+    spark.className = "spark";
+
+    spark.style.left =
+        Math.random() * 100 + "%";
+
+    spark.style.setProperty(
+        "--duration",
+        (5 + Math.random() * 10) + "s"
+    );
+
+    spark.style.setProperty(
+        "--delay",
+        (-Math.random() * 10) + "s"
+    );
+
+    sparksContainer.appendChild(spark);
+}
+
+
+/* =========================
+   ENVELOPE OPENING
+========================= */
+
+const envelopeButton =
+    document.getElementById("envelopeButton");
+
+const envelope =
+    document.getElementById("envelope");
+
+const opening =
+    document.getElementById("opening");
+
+const letterScreen =
+    document.getElementById("letter-screen");
+
+
+envelopeButton.addEventListener("click", () => {
+
+    if (envelope.classList.contains("opened")) {
+        return;
+    }
+
+    envelope.classList.add("opened");
+
+    setTimeout(() => {
+
+        opening.classList.add("hide");
+
+        setTimeout(() => {
+
+            letterScreen.classList.add("show");
+
+        }, 500);
+
+    }, 1000);
+
+});
+
+</script>
+
+</body>
+</html>
